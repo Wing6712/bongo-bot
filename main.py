@@ -15,8 +15,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("bongo")
 
-DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+DISCORD_TOKEN = os.getenv("MTU3ODQ0OTMwMjAwNTQ4MTQ3Mg.G34Joc.Z9-guSzJWoX3gQ2_s-X8ab_GR34S856De8MXgI")
+GEMINI_API_KEY = os.getenv("AQ.Ab8RN6KgZrLTuwG6-u10soA0Sz6HBpp2TZe25xK3EUBTTR_DhQ")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 if not DISCORD_TOKEN:

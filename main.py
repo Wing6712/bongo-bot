@@ -17,13 +17,13 @@ logger = logging.getLogger("bongo")
 
 # Keep credentials in environment variables, never in the source code.
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_API_KEY = os.getenv("GEMINI_API_API_KEY")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 
 if not DISCORD_TOKEN:
     raise RuntimeError("La variable DISCORD_TOKEN n'est pas configurée.")
 if not GEMINI_API_KEY:
-    raise RuntimeError("La variable GEMINI_API_KEY n'est pas configurée.")
+    raise RuntimeError("La variable GEMINI_API_API_KEY n'est pas configurée.")
 
 PERSONNALITE_BONGO = """
 Tu t'appelles Bongo. Tu es le compagnon de discussion chaleureux et attachant d'un serveur Discord.
@@ -105,7 +105,6 @@ async def on_message(message: discord.Message):
 
     async with message.channel.typing():
         try:
-            # Keep each conversation ordered, and run the blocking Gemini SDK off the event loop.
             async with chat_locks[message.channel.id]:
                 reply = await asyncio.to_thread(
                     generate_reply, message.channel.id, make_prompt(message)
